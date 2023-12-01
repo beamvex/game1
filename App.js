@@ -6,52 +6,61 @@ export default function App() {
 
   const windowWidth = Dimensions.get('window').width;
 
-  const initPosition = {
+  const initPosition = [{
     x: parseInt(windowWidth / 2) - 50,
     y: 100,
+  },
+  {
+    x: (parseInt(windowWidth / 2) - 50) + 25,
+    y: 100,
+  }];
+
+  const position = [useRef(new Animated.ValueXY(initPosition[0])).current, useRef(new Animated.ValueXY(initPosition[1])).current];
+
+  const animateIdx = (idx) => {
+    position[idx].setValue(initPosition[idx]);
+    Animated.loop(
+      Animated.timing(position[idx], {
+        toValue: { x: initPosition[idx].x, y: 350 },
+        duration: 2000,
+        useNativeDriver: false
+      }));
+
+    //.start(() => {
+
+    //
+
+    //console.log('doing it', position[idx])
+    //});
+
+    console.log('animating')
+
   };
 
-  const position = useRef(new Animated.ValueXY(initPosition)).current;
-
-  const animate = () => {
-    position.setValue(initPosition);
-
-    Animated.spring(position, {
-      toValue: { x: initPosition.x, y: 350 },
-      speed: 0.0001,
-      useNativeDriver: false
-    }).start(() => {
-
-      //
-
-      console.log('doing it', position)
-    });
+  const animate1 = () => {
+    animateIdx(0);
   };
 
-  const debugPos = () => {
-
-    const lay = position.getLayout();
-
-    console.log('pos', lay)
-
-    return lay;
-
-  }
+  const animate2 = () => {
+    animateIdx(1);
+  };
 
   //animate();
   /* onPress={animate} */
   // [position.getLayout(), styles.ball]
 
-  console.log('starting', position)
+  //console.log('starting', position[0])
 
 
   return (
     <View style={styles.container}>
       <StatusBar />
       <View style={styles.mybutton}>
-        <Button title="test really why is it doing anything?" onPress={animate} />
+        <Button title="bounce1" onPress={animate1} />
+        <Button title="bounce2" onPress={animate2} />
       </View>
-      <Animated.View style={[styles.ball, debugPos()]} />
+      <Animated.View style={[styles.ball, position[0].getLayout()]} />
+      <Animated.View style={[styles.ball, position[1].getLayout()]} />
     </View>
   );
 };
@@ -71,6 +80,8 @@ const styles = StyleSheet.create({
   mybutton: {
     marginTop: StatusBarHeight,
     backgroundColor: "blue",
-    borderColor: "black"
+    borderColor: "black",
+    flexDirection: 'row',
+    justifyContent: 'space-evenly'
   }
 });
