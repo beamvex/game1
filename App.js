@@ -9,9 +9,9 @@ export default function App() {
   const genBalls = (count) => {
     const balls = []
 
-    for (var i; i < count; i++) {
+    for (var i = 0; i < count; i++) {
       balls.push({
-        x: 10 + (count * 25),
+        x: 10 + (i * 25),
         y: 120,
       });
     }
@@ -38,7 +38,7 @@ export default function App() {
       }));
   }
 
-  const animations = [createAnim(0), createAnim(1), createAnim(2)]
+  const animations = initPosition.map((loc, i) => { return createAnim(i) });
 
   const animateIdx = (idx) => {
     position[idx].setValue(initPosition[idx]);
@@ -69,7 +69,7 @@ export default function App() {
         <Button title="bounce" onPress={animate} />
       </View>
       {position.map((pos, i) => {
-        return <Animated.View style={[styles.ball, pos.getLayout()]} />;
+        return <Animated.View key={i} style={[styles.ball, pos.getLayout()]} />;
       })}
 
     </ImageBackground>
