@@ -1,4 +1,4 @@
-import { StatusBar, Button, Animated, StyleSheet, Text, View, Dimensions } from 'react-native';
+import { StatusBar, Button, Animated, StyleSheet, Text, View, Dimensions, Image, ImageBackground } from 'react-native';
 import { StatusBarHeight } from './statusbar';
 import { useRef } from 'react';
 
@@ -17,14 +17,21 @@ export default function App() {
 
   const position = [useRef(new Animated.ValueXY(initPosition[0])).current, useRef(new Animated.ValueXY(initPosition[1])).current];
 
-  const animateIdx = (idx) => {
-    position[idx].setValue(initPosition[idx]);
-    Animated.loop(
+  const createAnim = (idx) => {
+    return Animated.loop(
       Animated.timing(position[idx], {
         toValue: { x: initPosition[idx].x, y: 350 },
         duration: 2000,
         useNativeDriver: false
       }));
+  }
+
+  const animations = [createAnim(0), createAnim(1)]
+
+  const animateIdx = (idx) => {
+    position[idx].setValue(initPosition[idx]);
+
+    animations[idx].start();
 
     //.start(() => {
 
@@ -53,7 +60,7 @@ export default function App() {
 
 
   return (
-    <View style={styles.container}>
+    <ImageBackground style={styles.container} source={require('./assets/splash.png')}>
       <StatusBar />
       <View style={styles.mybutton}>
         <Button title="bounce1" onPress={animate1} />
@@ -61,7 +68,7 @@ export default function App() {
       </View>
       <Animated.View style={[styles.ball, position[0].getLayout()]} />
       <Animated.View style={[styles.ball, position[1].getLayout()]} />
-    </View>
+    </ImageBackground>
   );
 };
 
