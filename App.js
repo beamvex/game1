@@ -6,16 +6,28 @@ export default function App() {
 
   const windowWidth = Dimensions.get('window').width;
 
-  const initPosition = [{
-    x: parseInt(windowWidth / 2) - 50,
-    y: 100,
-  },
-  {
-    x: (parseInt(windowWidth / 2) - 50) + 25,
-    y: 100,
-  }];
+  const genBalls = (count) => {
+    const balls = []
 
-  const position = [useRef(new Animated.ValueXY(initPosition[0])).current, useRef(new Animated.ValueXY(initPosition[1])).current];
+    for (var i; i < count; i++) {
+      balls.push({
+        x: 10 + (count * 25),
+        y: 120,
+      });
+    }
+
+    return balls;
+  }
+
+  const initPosition = genBalls(10);
+
+  console.log("balls", initPosition)
+
+  const createXY = (idx) => {
+    return useRef(new Animated.ValueXY(initPosition[idx])).current
+  }
+
+  const position = initPosition.map((loc, i) => { return createXY(i) });
 
   const createAnim = (idx) => {
     return Animated.loop(
@@ -26,7 +38,7 @@ export default function App() {
       }));
   }
 
-  const animations = [createAnim(0), createAnim(1)]
+  const animations = [createAnim(0), createAnim(1), createAnim(2)]
 
   const animateIdx = (idx) => {
     position[idx].setValue(initPosition[idx]);
@@ -44,30 +56,22 @@ export default function App() {
 
   };
 
-  const animate1 = () => {
-    animateIdx(0);
+  const animate = () => {
+    position.map((pos, i) => {
+      animateIdx(i);
+    });
   };
-
-  const animate2 = () => {
-    animateIdx(1);
-  };
-
-  //animate();
-  /* onPress={animate} */
-  // [position.getLayout(), styles.ball]
-
-  //console.log('starting', position[0])
-
 
   return (
     <ImageBackground style={styles.container} source={require('./assets/splash.png')}>
       <StatusBar />
       <View style={styles.mybutton}>
-        <Button title="bounce1" onPress={animate1} />
-        <Button title="bounce2" onPress={animate2} />
+        <Button title="bounce" onPress={animate} />
       </View>
-      <Animated.View style={[styles.ball, position[0].getLayout()]} />
-      <Animated.View style={[styles.ball, position[1].getLayout()]} />
+      {position.map((pos, i) => {
+        return <Animated.View style={[styles.ball, pos.getLayout()]} />;
+      })}
+
     </ImageBackground>
   );
 };
