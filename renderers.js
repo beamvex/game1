@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
         borderRadius: RADIUS * 2,
         width: RADIUS * 2,
         height: RADIUS * 2,
-        backgroundColor: "pink",
+        backgroundColor: "green",
         position: "absolute"
     }
 });
