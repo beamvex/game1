@@ -1,78 +1,26 @@
-import { StatusBar, Button, Animated, StyleSheet, Text, View, Dimensions, Image, ImageBackground } from 'react-native';
+import { StatusBar, StyleSheet } from 'react-native';
 import { StatusBarHeight } from './statusbar';
-import { useRef } from 'react';
+import { GameEngine } from "react-native-game-engine";
+import { Finger } from "./renderers";
+import { MoveFinger } from "./systems"
 
 export default function App() {
 
-  const windowWidth = Dimensions.get('window').width;
-
-  const genBalls = (count) => {
-    const balls = []
-
-    for (var i = 0; i < count; i++) {
-      balls.push({
-        x: 10 + (i * 25),
-        y: 120,
-      });
-    }
-
-    return balls;
-  }
-
-  const initPosition = genBalls(10);
-
-  console.log("balls", initPosition)
-
-  const createXY = (idx) => {
-    return useRef(new Animated.ValueXY(initPosition[idx])).current
-  }
-
-  const position = initPosition.map((loc, i) => { return createXY(i) });
-
-  const createAnim = (idx) => {
-    return Animated.loop(
-      Animated.timing(position[idx], {
-        toValue: { x: initPosition[idx].x, y: 350 },
-        duration: 2000,
-        useNativeDriver: false
-      }));
-  }
-
-  const animations = initPosition.map((loc, i) => { return createAnim(i) });
-
-  const animateIdx = (idx) => {
-    position[idx].setValue(initPosition[idx]);
-
-    animations[idx].start();
-
-    //.start(() => {
-
-    //
-
-    //console.log('doing it', position[idx])
-    //});
-
-    console.log('animating')
-
-  };
-
-  const animate = () => {
-    position.map((pos, i) => {
-      animateIdx(i);
-    });
-  };
-
   return (
-    <ImageBackground style={styles.container} source={require('./assets/splash.png')}>
-      <StatusBar />
-      <View style={styles.mybutton}>
-        <Button title="bounce" onPress={animate} />
-      </View>
-      {position.map((pos, i) => {
-        return <Animated.View key={i} style={[styles.ball, pos.getLayout()]} />;
-      })}
+    <GameEngine
+      style={styles.container}
+      systems={[MoveFinger]}
+      entities={{
+        1: { position: [40, 200], renderer: <Finger /> }, //-- Notice that each entity has a unique id (required)
+        2: { position: [100, 200], renderer: <Finger /> }, //-- and a renderer property (optional). If no renderer
+        3: { position: [160, 200], renderer: <Finger /> }, //-- is supplied with the entity - it won't get displayed.
+        4: { position: [220, 200], renderer: <Finger /> },
+        5: { position: [280, 200], renderer: <Finger /> }
+      }}>
 
-    </ImageBackground>
+      <StatusBar hidden={true} />
+
+    </GameEngine>
   );
 };
 
