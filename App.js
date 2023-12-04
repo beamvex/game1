@@ -6,13 +6,17 @@ import { MoveFinger } from "./systems"
 
 export default function App() {
 
+  const balls = {};
+
+  for (var i = 0; i < 100; i++) {
+    balls[i] = { position: [200, 100 + (8 * i)], renderer: <Finger /> }
+  }
+
   return (
     <GameEngine
       style={styles.container}
       systems={[MoveFinger]}
-      entities={{
-        1: { position: [40, 200], renderer: <Finger /> }
-      }}>
+      entities={balls}>
 
       <StatusBar hidden={false} />
 

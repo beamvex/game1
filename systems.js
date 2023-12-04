@@ -1,6 +1,7 @@
-const speed = 3;
+const speed = 10;
 
 let direction = speed;
+let pos = 40;
 
 const MoveFinger = (entities, { touches, events, dispatch }) => {
 
@@ -21,18 +22,24 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
     });
     */
 
-    let ball = entities[1];
+    pos += direction;
+    //ball.position[1] += (direction / 2);
 
-    ball.position[0] += direction;
-    ball.position[1] += direction;
-
-    if (ball.position[0] > 200) {
+    if (pos > 200) {
         direction = 0 - speed;
     }
 
-    if (ball.position[0] < 40) {
+    if (pos < 40) {
         direction = speed;
     }
+
+    Object.keys(entities).map((ballId, idx) => {
+
+        const ball = entities[ballId];
+
+        ball.position[0] = pos;
+
+    });
 
     return entities;
 };

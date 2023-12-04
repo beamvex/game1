@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
 
-const RADIUS = 20;
+const RADIUS = 5;
 
 const Finger = (props) => {
 
