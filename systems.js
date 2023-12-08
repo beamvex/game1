@@ -13,22 +13,25 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
         frame = 0;
     }
 
-    let balls = entities["balls"];
+    let balls = entities;
 
     //console.log(balls)
 
-    for (var i = 0; i < 99; i++) {
+    for (var i = 0; i < balls.length; i++) {
 
-        let newPos = balls[i].position[1];
+        //console.log("really", balls[i]);
 
-        if (direction) {
-            newPos += speed;
-        } else {
-            newPos -= speed;
+        if (balls[i].position) {
+            let newPos = balls[i].position[1];
+
+            if (direction) {
+                newPos += speed;
+            } else {
+                newPos -= speed;
+            }
+
+            balls[i].position[1] = newPos;
         }
-
-        balls[i].position[1] = newPos;
-
     }
 
 

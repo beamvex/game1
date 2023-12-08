@@ -5,6 +5,7 @@ import { Finger } from "./renderers";
 import { MoveFinger } from "./systems"
 import { useRef, useState } from 'react';
 import { Block } from './block';
+import { TopBar } from './topbar';
 
 const ICONS = [
   require("./assets/icons/icons_03.png"),
@@ -29,7 +30,7 @@ const ICONS = [
 
 const balls = [];
 
-const gridStart = [10, -600];
+const gridStart = [10, 50];
 
 var j = 0;
 var k = 0;
@@ -37,6 +38,8 @@ var k = 0;
 function getRandomInt(max) {
   return Math.floor(Math.random() * max);
 }
+
+
 
 for (var i = 0; i < 99; i++) {
 
@@ -51,32 +54,22 @@ for (var i = 0; i < 99; i++) {
 
 }
 
+balls.push({
+  renderer: <TopBar />
+})
+
 
 export default function App() {
 
-  const [running, setRunning] = useState(true);
-
   const engine = useRef("engine");
 
-  const doit = () => {
-    console.log(running)
-
-    if (running) {
-      engine.current.stop();
-    } else {
-      engine.current.start();
-    }
-
-    setRunning(!running);
-  }
+  balls[balls.length - 1].engine = engine;
 
   return (
     <View style={styles.container}>
-      <View style={styles.thebutton}>
-        <Button title='Press Here' onPress={doit}></Button>
-      </View>
+
       <GameEngine ref={engine}
-        entities={{ balls: [balls] }}
+        entities={balls}
         systems={[MoveFinger]}>
 
         <StatusBar hidden={false} />
@@ -90,16 +83,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "black"
-  },
-  thebutton: {
-    backgroundColor: "white",
-    marginTop: 50,
-  },
-  mybutton: {
-    marginTop: StatusBarHeight,
-    backgroundColor: "blue",
-    borderColor: "black",
-    flexDirection: 'row',
-    justifyContent: 'space-evenly'
   }
+
 });
