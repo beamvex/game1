@@ -1,45 +1,36 @@
-const speed = 10;
+import { Block } from "./block";
 
-let direction = speed;
-let pos = 40;
+const speed = 10;
+let frame = 0;
+let direction = true;
 
 const MoveFinger = (entities, { touches, events, dispatch }) => {
 
-    //-- I'm choosing to update the game state (entities) directly for the sake of brevity and simplicity.
-    //-- There's nothing stopping you from treating the game state as immutable and returning a copy..
-    //-- Example: return { ...entities, t.id: { UPDATED COMPONENTS }};
-    //-- That said, it's probably worth considering performance implications in either case.
+    frame++;
 
-    /*
-    touches.filter(t => t.type === "move").forEach(t => {
-        let finger = entities[t.id];
-        if (finger && finger.position) {
-            finger.position = [
-                finger.position[0] + t.delta.pageX,
-                finger.position[1] + t.delta.pageY
-            ];
+    if (frame > 50) {
+        direction = !direction;
+        frame = 0;
+    }
+
+    let balls = entities["balls"];
+
+    //console.log(balls)
+
+    for (var i = 0; i < 99; i++) {
+
+        let newPos = balls[i].position[1];
+
+        if (direction) {
+            newPos += speed;
+        } else {
+            newPos -= speed;
         }
-    });
-    */
 
-    pos += direction;
-    //ball.position[1] += (direction / 2);
+        balls[i].position[1] = newPos;
 
-    if (pos > 200) {
-        direction = 0 - speed;
     }
 
-    if (pos < 40) {
-        direction = speed;
-    }
-
-    Object.keys(entities).map((ballId, idx) => {
-
-        const ball = entities[ballId];
-
-        ball.position[0] = pos;
-
-    });
 
     return entities;
 };

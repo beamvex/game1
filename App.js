@@ -4,18 +4,59 @@ import { GameEngine } from "react-native-game-engine";
 import { Finger } from "./renderers";
 import { MoveFinger } from "./systems"
 import { useRef, useState } from 'react';
+import { Block } from './block';
+
+const ICONS = [
+  require("./assets/icons/icons_03.png"),
+  require("./assets/icons/icons_05.png"),
+  require("./assets/icons/icons_08.png"),
+  require("./assets/icons/icons_11.png"),
+  require("./assets/icons/icons_14.png"),
+  require("./assets/icons/icons_21.png"),
+  require("./assets/icons/icons_23.png"),
+  require("./assets/icons/icons_29.png"),
+  require("./assets/icons/icons_31.png"),
+  require("./assets/icons/icons_39.png"),
+  require("./assets/icons/icons_41.png"),
+  require("./assets/icons/icons_43.png"),
+  require("./assets/icons/icons_46.png"),
+  require("./assets/icons/icons_48.png"),
+  require("./assets/icons/icons_55.png"),
+  require("./assets/icons/icons_56.png"),
+  require("./assets/icons/icons_57.png"),
+  require("./assets/icons/icons_58.png"),
+  require("./assets/icons/icons_60.png")];
+
+const balls = [];
+
+const gridStart = [10, -600];
+
+var j = 0;
+var k = 0;
+
+function getRandomInt(max) {
+  return Math.floor(Math.random() * max);
+}
+
+for (var i = 0; i < 99; i++) {
+
+  balls.push({ position: [gridStart[0] + (40 * j), gridStart[1] + (40 * k)], icon: ICONS[getRandomInt(19)], renderer: <Block /> });
+
+  j++;
+
+  if (j > 8) {
+    j = 0
+    k++;
+  }
+
+}
+
 
 export default function App() {
 
   const [running, setRunning] = useState(true);
 
   const engine = useRef("engine");
-
-  const balls = {};
-
-  for (var i = 0; i < 100; i++) {
-    balls[i] = { position: [200, 100 + (8 * i)], renderer: <Finger /> }
-  }
 
   const doit = () => {
     console.log(running)
@@ -35,9 +76,8 @@ export default function App() {
         <Button title='Press Here' onPress={doit}></Button>
       </View>
       <GameEngine ref={engine}
-        style={styles.container}
-        systems={[MoveFinger]}
-        entities={balls}>
+        entities={{ balls: [balls] }}
+        systems={[MoveFinger]}>
 
         <StatusBar hidden={false} />
 
@@ -54,13 +94,6 @@ const styles = StyleSheet.create({
   thebutton: {
     backgroundColor: "white",
     marginTop: 50,
-  },
-  ball: {
-    width: 20,
-    height: 20,
-    borderRadius: 20,
-    backgroundColor: 'yellow',
-    position: "absolute",
   },
   mybutton: {
     marginTop: StatusBarHeight,
