@@ -7,27 +7,28 @@ import { useRef, useState } from "react";
 import { Block } from "./block";
 import { TopBar } from "./topbar";
 import { ICONS } from "./icons";
-import { getRandomInt } from "./utils";
+import { getGridPoint, getRandomInt } from "./utils";
+import { Loader } from "./loader";
 
 const balls = [];
 
 const gridStart = [10, 200];
 
-var j = 0;
-var k = 0;
+
+for (var i = 0; i < 100; i++) {
+  var [j, k] = getGridPoint(i);
+
+  balls.push({
+    position: [gridStart[0] + 40 * j, gridStart[1] + 40 * k],
+    icon: ICONS[getRandomInt(19)],
+    renderer: <Block />,
+  });
+
+}
 
 balls.push({
-  position: [gridStart[0] + 40 * j, gridStart[1] + 40 * k],
-  icon: ICONS[getRandomInt(19)],
-  renderer: <Block />,
+  renderer: <Loader />,
 });
-
-j++;
-
-if (j > 8) {
-  j = 0;
-  k++;
-}
 
 balls.push({
   renderer: <TopBar />,
