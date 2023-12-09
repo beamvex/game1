@@ -1,4 +1,6 @@
 import { Block } from "./block";
+import { ICONS } from "./icons";
+import { getRandomInt } from "./utils";
 
 const speed = 10;
 let frame = 0;
@@ -16,19 +18,25 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
 
   //console.log(balls)
 
-  for (var i = 0; i < balls.length; i++) {
-    //console.log("really", balls[i]);
+  if (frame % 10 == 0) {
+    for (var i = 0; i < balls.length; i++) {
+      //console.log("really", balls[i]);
 
-    if (balls[i].position) {
-      let newPos = balls[i].position[1];
+      if (balls[i].position) {
+        //   let newPos = balls[i].position[1];
 
-      if (direction) {
-        newPos += speed;
-      } else {
-        newPos -= speed;
+        //   if (direction) {
+        //     newPos += speed;
+        //   } else {
+        //     newPos -= speed;
+        //   }
+
+        let icon = getRandomInt(19);
+        balls[i].icon = ICONS[icon];
+        console.info("CHANGING ICON", icon);
+
+        //balls[i].position[1] = newPos;
       }
-
-      //balls[i].position[1] = newPos;
     }
   }
 
