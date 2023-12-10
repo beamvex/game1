@@ -6,8 +6,13 @@ const Block = (props) => {
 
     const x = props.position[0];
     const y = props.position[1];
+
+    // source={props.icon}
+
     return (
-        <Image style={[styles.block, { left: x, top: y }]} source={props.icon} />
+        <View style={[styles.block, { left: x, top: y }]} >
+            <Image source={props.icon} style={styles.img} />
+        </View>
     );
 
 }
@@ -16,7 +21,13 @@ const styles = StyleSheet.create({
     block: {
         width: 42,
         height: 42,
-        position: "absolute"
+        position: "absolute",
+        backgroundColor: "white"
+    },
+    img: {
+        left: 2,
+        top: 2,
+        position: "absolute",
     }
 });
 

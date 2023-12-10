@@ -50,7 +50,7 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
     balls.map((ball, idx) => {
 
         if (ball.isBlock && !stop) {
-            ball.position[1] += 4.4;
+            ball.position[1] += 10;
         }
 
         newEntities.push(ball);
