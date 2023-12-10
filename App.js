@@ -12,26 +12,6 @@ import { Loader } from "./loader";
 
 const balls = [];
 
-const gridStart = [10, 200];
-
-
-for (var i = 0; i < 120; i++) {
-  var [j, k] = getGridPoint(i);
-
-  balls.push({
-    position: [gridStart[0] + 40 * j, gridStart[1] + 40 * k],
-    icon: ICONS[getRandomInt(19)],
-    renderer: <Block />,
-  });
-
-}
-
-balls.push({
-  position: [0, 0],
-  isLoader: true,
-  renderer: <Loader />,
-});
-
 balls.push({
   isTopBar: true,
   renderer: <TopBar />,
