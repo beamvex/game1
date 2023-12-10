@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, StyleSheet, View } from "react-native";
+import { Button, StyleSheet, Text, View } from "react-native";
 import { StatusBarHeight } from './statusbar';
 
 
@@ -23,6 +23,7 @@ const TopBar = (props) => {
     return (
         <View style={styles.thebutton}>
             <Button title='Press Here' onPress={doit}></Button>
+            <Text>{props.text}</Text>
         </View>
     );
 
@@ -35,7 +36,9 @@ const styles = StyleSheet.create({
         x: 0,
         Y: 0,
         width: "100%",
-        position: "absolute"
+        position: "absolute",
+        flexDirection: "row",
+        justifyContent: 'space-evenly'
     },
     mybutton: {
         marginTop: StatusBarHeight,

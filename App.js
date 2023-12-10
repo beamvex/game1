@@ -15,7 +15,7 @@ const balls = [];
 const gridStart = [10, 200];
 
 
-for (var i = 0; i < 100; i++) {
+for (var i = 0; i < 120; i++) {
   var [j, k] = getGridPoint(i);
 
   balls.push({
@@ -27,10 +27,13 @@ for (var i = 0; i < 100; i++) {
 }
 
 balls.push({
+  position: [0, 0],
+  isLoader: true,
   renderer: <Loader />,
 });
 
 balls.push({
+  isTopBar: true,
   renderer: <TopBar />,
 });
 

@@ -14,15 +14,24 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
         frame = 0;
     }
 
-    let balls = entities;
+    let balls = entities.filter((ball, idx) => {
+        if (frame == 10) {
+            if (ball.isLoader) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+
+    });
 
     //console.log(balls)
 
-    if (frame % 10 == 0) {
+    if (frame % 2 == 0) {
         for (var i = 0; i < balls.length; i++) {
             //console.log("really", balls[i]);
 
-            if (balls[i].position) {
+            if (balls[i].isTopBar) {
                 //   let newPos = balls[i].position[1];
 
                 //   if (direction) {
@@ -36,11 +45,12 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
                 //console.info("CHANGING ICON", icon);
 
                 //balls[i].position[1] = newPos;
+                balls[i].text = "Frame: " + frame;
             }
         }
     }
 
-    return entities;
+    return balls;
 };
 
 export { MoveFinger };

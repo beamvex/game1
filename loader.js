@@ -4,8 +4,11 @@ import { StatusBarHeight } from './statusbar';
 
 const Loader = (props) => {
 
+    const x = props.position[0];
+    const y = props.position[1];
+
     return (
-        <View style={styles.loder}>
+        <View style={[styles.loder, { left: x, top: y }]}>
             <Text>Loding</Text>
         </View>
     );
@@ -15,8 +18,6 @@ const Loader = (props) => {
 const styles = StyleSheet.create({
     loder: {
         backgroundColor: "white",
-        x: 0,
-        Y: 0,
         width: "100%",
         height: "100%",
         position: "absolute"
