@@ -4,14 +4,23 @@ import { getGridPoint, getRandomInt } from "./utils";
 
 const speed = 10;
 let frame = 0;
+
+let frame2 = 0;
 let stop = false;
-let direction = true;
+
+let blockx = undefined;
 
 const balls = [];
 
 const gridStart = [10, 200];
 
 const MoveFinger = (entities, { touches, events, dispatch }) => {
+
+    frame2++;
+
+    if (frame2 > 100) {
+        frame2 = 0;
+    }
 
     const newEntities = [
         entities[0]
@@ -46,6 +55,21 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
 
         newEntities.push(ball);
     });
+
+    var [j, k] = getGridPoint(frame2);
+
+    if (blockx == undefined) {
+        blockx = {
+            isBlock: true,
+            position: [gridStart[0] + 40 * j, gridStart[1] + 40 * k],
+            icon: ICONS[getRandomInt(19)],
+            renderer: <Block />,
+        };
+    }
+
+    blockx.position = [gridStart[0] + 40 * j, gridStart[1] + 40 * k];
+
+    newEntities.push(blockx);
 
     /*
     let balls = entities.filter((ball, idx) => {
