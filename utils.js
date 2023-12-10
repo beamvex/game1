@@ -1,4 +1,4 @@
-export const COLS = 10;
+export const COLS = 9;
 
 export function getRandomInt(max) {
   return Math.floor(Math.random() * max);

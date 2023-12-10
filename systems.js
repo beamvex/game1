@@ -18,7 +18,7 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
 
     frame2++;
 
-    if (frame2 > 100) {
+    if (frame2 > 81) {
         frame2 = 0;
     }
 
@@ -28,12 +28,12 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
 
     if (frame % 10 == 0) {
 
-        for (var i = 0; i < 10; i++) {
+        for (var i = 0; i < 9; i++) {
             var [j, k] = getGridPoint(i);
 
             balls.push({
                 isBlock: true,
-                position: [gridStart[0] + 40 * j, gridStart[1] + 40 * k],
+                position: [gridStart[0] + 44 * j, gridStart[1] + 44 * k],
                 icon: ICONS[getRandomInt(19)],
                 renderer: <Block />,
             });
@@ -41,7 +41,7 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
 
     }
 
-    if (frame < 101) {
+    if (frame < 81) {
         frame++;
 
     } else {
@@ -50,12 +50,13 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
     balls.map((ball, idx) => {
 
         if (ball.isBlock && !stop) {
-            ball.position[1] += 4;
+            ball.position[1] += 4.4;
         }
 
         newEntities.push(ball);
     });
 
+    /*
     var [j, k] = getGridPoint(frame2);
 
     if (blockx == undefined) {
@@ -70,7 +71,7 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
     blockx.position = [gridStart[0] + 40 * j, gridStart[1] + 40 * k];
 
     newEntities.push(blockx);
-
+    */
     /*
     let balls = entities.filter((ball, idx) => {
         if (frame == 10) {

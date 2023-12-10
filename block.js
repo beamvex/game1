@@ -14,8 +14,8 @@ const Block = (props) => {
 
 const styles = StyleSheet.create({
     block: {
-        width: 38,
-        height: 38,
+        width: 42,
+        height: 42,
         position: "absolute"
     }
 });
