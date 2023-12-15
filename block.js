@@ -1,9 +1,6 @@
 import React from "react";
 import { Image, StyleSheet, View } from "react-native";
-
-import { ICONS } from "./icons";
-
-
+import SvgUri from 'react-native-svg';
 
 const Block = (props) => {
 
@@ -15,7 +12,7 @@ const Block = (props) => {
     return (
         <View style={[styles.block, { left: x, top: y }]} >
             <View style={styles.img} >
-
+                <SvgUri uri="./assets/icons/svg/icons8-trash-can.svg" width={50} height={50} />
             </View>
         </View >
     );
