@@ -1,6 +1,9 @@
 import React from "react";
 import { Image, StyleSheet, View } from "react-native";
 
+import { ICONS } from "./icons";
+
+
 
 const Block = (props) => {
 
@@ -11,8 +14,10 @@ const Block = (props) => {
 
     return (
         <View style={[styles.block, { left: x, top: y }]} >
-            <Image source={props.icon} style={styles.img} />
-        </View>
+            <View style={styles.img} >
+
+            </View>
+        </View >
     );
 
 }

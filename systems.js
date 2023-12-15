@@ -1,5 +1,4 @@
 import { Block } from "./block";
-import { ICONS } from "./icons";
 import { getGridPoint, getRandomInt } from "./utils";
 
 const speed = 10;
@@ -34,7 +33,7 @@ const MoveFinger = (entities, { touches, events, dispatch }) => {
             balls.push({
                 isBlock: true,
                 position: [gridStart[0] + 44 * j, gridStart[1] + 44 * k],
-                icon: ICONS[getRandomInt(19)],
+                iconNum: getRandomInt(19),
                 renderer: <Block />,
             });
         }

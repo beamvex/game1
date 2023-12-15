@@ -4,11 +4,7 @@ import { GameEngine } from "react-native-game-engine";
 import { Finger } from "./renderers";
 import { MoveFinger } from "./systems";
 import { useRef, useState } from "react";
-import { Block } from "./block";
 import { TopBar } from "./topbar";
-import { ICONS } from "./icons";
-import { getGridPoint, getRandomInt } from "./utils";
-import { Loader } from "./loader";
 
 const balls = [];
 

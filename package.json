@@ -16,7 +16,8 @@
     "react-native-game-engine": "^1.2.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.20.0"
+    "@babel/core": "^7.20.0",
+    "react-native-svg-transformer": "^1.2.0"
   },
   "private": true
 }
